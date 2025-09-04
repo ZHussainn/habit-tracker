@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Confetti.js -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <!-- Header with Tabs + Dark Mode -->
+  <header>
+    <h1>🌈 Habit Tracker</h1>
+    <nav>
+      <button class="tab active" onclick="switchView('weekly')">Weekly</button>
+      <button class="tab" onclick="switchView('monthly')">Monthly</button>
+      <button class="tab" onclick="switchView('yearly')">Yearly</button>
+    </nav>
+    <button id="darkModeBtn">🌙 Dark Mode</button>
+  </header>
+
+  <!-- Habit Cards -->
+  <main>
+    <div id="habitList" class="habit-list"></div>
+  </main>
+
+  <!-- Progress Chart -->
+  <section id="stats">
+    <h2>📊 Progress Overview</h2>
+    <canvas id="progressChart"></canvas>
+  </section>
+
+  <!-- Achievements -->
+  <section id="achievements">
+    <h2>🏆 Achievements</h2>
+    <ul id="badgeList"></ul>
+  </section>
+
+  <!-- Floating Add Button -->
+  <button id="addBtn">+</button>
+
+  <!-- Modal for Adding Habit -->
+  <div id="habitModal" class="modal">
+    <div class="modal-content">
+      <h2>Add New Habit</h2>
+      <input type="text" id="habitEmoji" placeholder="Emoji (e.g. 💧)">
+      <input type="text" id="habitName" placeholder="Habit name (e.g. Drink Water)">
+      <button onclick="addHabit()">Add</button>
+      <button onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

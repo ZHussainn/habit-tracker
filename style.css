@@ -1,0 +1,153 @@
+body {
+  font-family: 'Arial', sans-serif;
+  background: #fefefe;
+  margin: 0;
+  color: #333;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Dark mode */
+body.dark {
+  background: #121212;
+  color: #eee;
+}
+
+/* Header */
+header {
+  padding: 20px;
+  background: linear-gradient(45deg, #ff7eb3, #ff758c);
+  color: white;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  text-align: center;
+}
+header h1 { margin: 0; }
+#darkModeBtn {
+  background: white;
+  color: #ff758c;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* Tabs */
+.tab {
+  background: white;
+  border: none;
+  padding: 8px 15px;
+  margin: 5px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #ff758c;
+}
+.tab.active {
+  background: #ff758c;
+  color: white;
+}
+
+/* Habit Cards */
+.habit-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px;
+}
+.habit-card {
+  border-radius: 12px;
+  padding: 15px;
+  margin: 15px;
+  width: 280px;
+  color: white;
+  cursor: grab;
+}
+.habit-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.habit-header .emoji { font-size: 28px; }
+.habit-header h2 { margin: 0; font-size: 18px; }
+.habit-stats { font-size: 14px; margin: 8px 0; }
+
+/* Gradient backgrounds */
+.habit-card:nth-child(1n) { background: linear-gradient(135deg,#ff758c,#ff7eb3); }
+.habit-card:nth-child(2n) { background: linear-gradient(135deg,#42a5f5,#64b5f6); }
+.habit-card:nth-child(3n) { background: linear-gradient(135deg,#66bb6a,#81c784); }
+
+/* Calendar Grid */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 10px;
+}
+.day {
+  width: 30px;
+  height: 30px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+}
+.day.done {
+  background: #4caf50;
+  color: white;
+  font-weight: bold;
+}
+
+/* Floating Add Button */
+#addBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(45deg, #ff758c, #ff7eb3);
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  width: 300px;
+  text-align: center;
+}
+.modal-content input {
+  width: 80%;
+  padding: 8px;
+  margin: 8px 0;
+}
+
+/* Achievements */
+#achievements {
+  padding: 20px;
+  text-align: center;
+}
+#badgeList {
+  list-style: none;
+  padding: 0;
+}
+#badgeList li {
+  margin: 5px 0;
+  font-size: 14px;
+}
